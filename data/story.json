@@ -1,0 +1,32 @@
+[
+  {
+    "route": "explore",
+    "title": "Start with a pair of invaders",
+    "text": "Can an invasive amphipod help an invasive goby? Open Beggel to see how this pair affects native prey.",
+    "next": "Open Beggel"
+  },
+  {
+    "route": "explore/beggel",
+    "title": "Trace the experiment",
+    "text": "Start with H2, then follow it to E2. Open the reference beside C4 to see how many prey of each species entered each tank.",
+    "next": "Compare the labs"
+  },
+  {
+    "route": "compare/blonska/beggel",
+    "title": "Who experiences the effect?",
+    "text": "Both gobies ate more native prey. Follow the effect on the growing fish in one study and on the vulnerable native prey in the other.",
+    "next": "See the numbers"
+  },
+  {
+    "route": "evidence/beggel",
+    "title": "Keep your eye on 27.3%",
+    "text": "Switch from trial types to species. The same value now answers a different question because the comparison group changed.",
+    "next": "See the matrix"
+  },
+  {
+    "route": "evidence/matrix",
+    "title": "Check the limits",
+    "text": "Select a prediction to trace its origin. Compare the last two rows. A test can leave the answer open even when the averages differ.",
+    "next": "Finish guide"
+  }
+]

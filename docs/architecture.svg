@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">How EcoAIRE Screening Task runs on GitHub Pages</title>
+  <desc id="desc">The browser loads index.html, CSS and app.js. JavaScript uses seven JSON files to build four interactive views. The PDF reader uses the original publications and their saved coordinates. In a separate offline step, locate.py calculates those coordinates from the PDFs and anchors.json.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#466a65"/>
+    </marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5 0 9Z" fill="#a16b20"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; font-size: 17px; text-anchor: middle; fill: #294540 }
+      rect { stroke-width: 1.4 }
+      .name { font-weight: bold; font-size: 19px }
+      .small { font-weight: bold; font-size: 14px; letter-spacing: 1.4px }
+      .terminal { fill: #12594d; stroke: #104b41 }
+      .white { fill: white; font-size: 23px; font-weight: bold }
+      .pale { fill: #d3eee7; font-size: 16px }
+      .logic { fill: #e8f1fb; stroke: #8caecc }
+      .design { fill: #def3eb; stroke: #7eb9a7 }
+      .data { fill: #f0ebfb; stroke: #aa99cf }
+      .lib { fill: #eff2f4; stroke: #a4b0ba }
+      .run, .build { fill: none; stroke-width: 2; stroke-linejoin: round }
+      .run { stroke: #466a65; marker-end: url(#arrow) }
+      .build { stroke: #a16b20; stroke-dasharray: 6 5; marker-end: url(#amber) }
+      .warm { fill: #85531a }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="758" rx="18" fill="#fcfdfb" stroke="#d6e4de"/>
+
+  <!-- Initial document and its two browser resources -->
+  <rect x="355" y="24" width="290" height="78" rx="15" class="terminal"/>
+  <text x="500" y="57" class="white">GitHub Pages</text>
+  <text x="500" y="82" class="pale">Serves the site files</text>
+  <path class="run" d="M500 102V140"/>
+  <rect x="355" y="142" width="290" height="76" rx="12" class="logic"/>
+  <text x="500" y="174" class="name">index.html</text>
+  <text x="500" y="198">Page structure</text>
+  <path class="run" d="M500 218V273"/>
+  <rect x="355" y="275" width="290" height="88" rx="12" class="logic"/>
+  <text x="500" y="311" class="name">js/app.js</text>
+  <text x="500" y="337">Loads data and handles clicks</text>
+
+  <!-- Shared appearance -->
+  <rect x="34" y="30" width="262" height="72" rx="12" class="design"/>
+  <text x="165" y="60" class="name">assets/</text>
+  <text x="165" y="84">Fonts and illustrations</text>
+  <path class="run" d="M165 102V140"/>
+  <path class="run" d="M355 180H298"/>
+  <rect x="34" y="142" width="262" height="76" rx="12" class="design"/>
+  <text x="165" y="174" class="name">css/style.css</text>
+  <text x="165" y="198">Layout and colors</text>
+  <path class="run" d="M58 218V683Q58 699 74 699H329"/>
+
+  <!-- Only this preparation step needs Python -->
+  <rect x="697" y="22" width="277" height="210" rx="14" fill="#fff7e6" stroke="#bc8128" stroke-dasharray="7 5" style="stroke-width:2"/>
+  <text x="835" y="52" class="small warm">OFFLINE PREPARATION</text>
+  <text x="835" y="86" class="name warm">PDFs + anchors.json</text>
+  <text x="835" y="110" class="warm">Selected passages</text>
+  <path class="build" d="M835 120V148"/>
+  <text x="835" y="174" class="name warm">locate.py · PyMuPDF</text>
+  <text x="835" y="199" class="warm">Calculates highlight boxes</text>
+  <path class="build" d="M835 232V273"/>
+  <rect x="697" y="275" width="277" height="88" rx="12" class="data"/>
+  <text x="835" y="302" class="name">data/</text>
+  <text x="835" y="326">passages.json + six files</text>
+  <text x="835" y="348">for studies and comparisons</text>
+  <path class="run" d="M697 319H647"/>
+
+  <!-- Browser views and their common components -->
+  <path class="run" d="M500 363V401"/>
+  <rect x="99" y="403" width="875" height="214" rx="15" fill="#f5f8fc" stroke="#bdcedd"/>
+  <text x="536" y="430" class="small" style="fill:#315f81">VIEWS AND RESOURCES</text>
+  <g class="logic">
+    <rect x="116" y="445" width="195" height="75" rx="10"/>
+    <rect x="322" y="445" width="202" height="75" rx="10"/>
+    <rect x="535" y="445" width="199" height="75" rx="10"/>
+    <rect x="745" y="445" width="210" height="75" rx="10"/>
+  </g>
+  <text x="213" y="476" class="name">triangle.js</text>
+  <text x="213" y="500">Map and study cards</text>
+  <text x="423" y="476" class="name">compare.js</text>
+  <text x="423" y="500">Pairs, table and CSV</text>
+  <text x="634" y="476" class="name">evidence.js</text>
+  <text x="634" y="500">Charts and matrix</text>
+  <text x="850" y="476" class="name">sources.js</text>
+  <text x="850" y="500">Reader and highlights</text>
+  <rect x="116" y="539" width="408" height="60" rx="10" class="design"/>
+  <text x="320" y="564" class="name">ui.js + icons.js</text>
+  <text x="320" y="587">Shared controls and reference buttons</text>
+  <rect x="535" y="539" width="199" height="60" rx="10" class="data"/>
+  <text x="634" y="564" class="name">papers/</text>
+  <text x="634" y="587">Original PDFs</text>
+  <rect x="745" y="539" width="210" height="60" rx="10" class="lib"/>
+  <text x="850" y="564" class="name">vendor/pdfjs/</text>
+  <text x="850" y="587">PDF rendering library</text>
+  <path class="run" d="M500 617V658"/>
+  <rect x="331" y="660" width="338" height="78" rx="15" class="terminal"/>
+  <text x="500" y="692" class="white">Interactive interface</text>
+  <text x="500" y="718" class="pale">Explore and Evidence</text>
+  <path class="run" d="M705 684H746"/>
+  <path class="build" d="M705 717H746"/>
+  <text x="761" y="690" style="text-anchor:start">In the browser</text>
+  <text x="761" y="723" style="text-anchor:start">Before publication</text>
+</svg>
